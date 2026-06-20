@@ -1,0 +1,5 @@
+# MLflow sidecar dependencies.
+# Install in a virtualenv:  pip install -r mlflow/requirements.txt
+mlflow>=2.16,<3
+# Only needed when MLFLOW_TRACKING_URI=databricks (Databricks-hosted MLflow + UC):
+# databricks-sdk>=0.30

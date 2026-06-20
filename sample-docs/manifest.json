@@ -1,0 +1,29 @@
+{
+  "comment": "Local fallback manifest used when UC_ENABLED=false. Mirrors the shape of a Unity Catalog governed-asset list so ingestion is identical in both modes.",
+  "assets": [
+    {
+      "ucAsset": "support.knowledge_base.api_keys",
+      "file": "api-keys.md",
+      "title": "Managing API Keys",
+      "sourceType": "doc",
+      "url": "https://docs.example.com/api-keys",
+      "version": "v3"
+    },
+    {
+      "ucAsset": "support.knowledge_base.refund_policy",
+      "file": "refund-policy.md",
+      "title": "Refund & Cancellation Policy",
+      "sourceType": "wiki",
+      "url": "https://wiki.example.com/billing/refunds",
+      "version": "v5"
+    },
+    {
+      "ucAsset": "support.knowledge_base.webhooks",
+      "file": "webhooks.md",
+      "title": "Troubleshooting Webhooks",
+      "sourceType": "doc",
+      "url": "https://docs.example.com/webhooks/troubleshooting",
+      "version": "v2"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background: theme("colors.paper.DEFAULT");
+  color: theme("colors.ink.DEFAULT");
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Thin, quiet scrollbar for the transcript. */
+.scroll-quiet::-webkit-scrollbar {
+  width: 10px;
+}
+.scroll-quiet::-webkit-scrollbar-thumb {
+  background: theme("colors.paper.sunken");
+  border-radius: 999px;
+  border: 3px solid theme("colors.paper.DEFAULT");
+}
+
+/* Markdown answer styling, scoped so it doesn't leak into the chrome. */
+.answer-prose {
+  line-height: 1.6;
+}
+.answer-prose p {
+  margin: 0 0 0.75rem;
+}
+.answer-prose p:last-child {
+  margin-bottom: 0;
+}
+.answer-prose ul,
+.answer-prose ol {
+  margin: 0 0 0.75rem;
+  padding-left: 1.25rem;
+}
+.answer-prose li {
+  margin: 0.2rem 0;
+}
+.answer-prose code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.85em;
+  background: theme("colors.paper.sunken");
+  padding: 0.1rem 0.35rem;
+  border-radius: 6px;
+}
+.answer-prose pre {
+  background: theme("colors.ink.DEFAULT");
+  color: theme("colors.paper.DEFAULT");
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  overflow-x: auto;
+  margin: 0 0 0.75rem;
+}
+.answer-prose pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+.answer-prose a {
+  color: theme("colors.signal.DEFAULT");
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.answer-prose strong {
+  font-weight: 600;
+}
+
+/* Blinking caret shown while a message streams. */
+@keyframes caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+.streaming-caret::after {
+  content: "▌";
+  margin-left: 1px;
+  color: theme("colors.signal.DEFAULT");
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streaming-caret::after {
+    animation: none;
+  }
+}

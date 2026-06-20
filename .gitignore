@@ -1,0 +1,34 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production
+/build
+
+# env
+.env
+.env.local
+.env*.local
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# python / mlflow
+__pycache__/
+*.pyc
+.venv/
+mlruns/
+
+# misc
+.DS_Store
+*.tsbuildinfo
+.vscode/
+.idea/
